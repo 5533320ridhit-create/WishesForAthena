@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Happy Birthday Athena 🎂</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    min-height:100vh;display:flex;justify-content:center;align-items:center;
+    font-family:"Poppins",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto;
+    background:radial-gradient(circle at top,#ffe1f2 0,#ffeaf7 35%,#fff5ff 60%,#fde1ff 100%);
+    color:#4b3b4f;padding:16px;
+  }
+  .wrapper{width:100%;max-width:980px;background:#ffffffdd;border-radius:24px;padding:18px 16px 26px;box-shadow:0 14px 35px rgba(0,0,0,.08);position:relative;overflow:hidden}
+  header{text-align:center;margin-bottom:12px}
+  header h1{font-family:"Pacifico",cursive;font-size:2rem;color:#f06292;text-shadow:0 2px 6px rgba(240,98,146,.25)}
+  header h2{font-size:1rem;color:#8b6b95}
+  .pill{display:inline-flex;gap:8px;padding:6px 12px;border-radius:999px;background:#ffe4f1;color:#c7528d;font-size:.78rem;margin-top:10px;align-items:center}
+
+  .small-note { margin-top:8px; font-size:0.85rem; color:#a57daf; text-align:center; }
+  .letters{margin-top:14px}
+  .letters h3{color:#f06292;font-weight:600;margin-bottom:8px}
+  .helper{font-size:.86rem;color:#a57daf;margin-bottom:10px}
+  .letter-grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:640px){.letter-grid{grid-template-columns:repeat(2,1fr)}}
+  .letter-card{background:#fff8fd;border-radius:14px;padding:12px 14px;border:1px dashed #f8a5c2;box-shadow:0 6px 14px rgba(248,165,194,.18);display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;position:relative;overflow:visible}
+  .letter-card h4{color:#ec4c83;font-weight:700;font-size:.95rem;margin-left:6px}
+  .read-btn{background:linear-gradient(135deg,#ff8fb1,#ffb3c6);color:#fff;border:0;padding:8px 12px;border-radius:999px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px rgba(255,143,177,.28)}
+  .read-btn:active{transform:translateY(1px)}
+
+  /* envelope animation */
+  .envelope {
+    position:fixed;
+    width:60px;
+    height:44px;
+    left:0; top:0;
+    transform-origin:center;
+    z-index:1600;
+    pointer-events:none;
+    display:none;
+  }
+  .env-body {
+    position:absolute; width:100%; height:100%; background:#fff; border-radius:6px; border:2px solid #ffd1e4;
+    box-shadow:0 12px 30px rgba(123,64,110,.08);
+    overflow:hidden; display:flex; align-items:center; justify-content:center;
+  }
+  .env-flap {
+    position:absolute; left:0; right:0; top:-8px; margin:auto; width:96%; height:40px; background:#ffb3c6; border-radius:8px 8px 6px 6px; transform-origin: center bottom;
+    border:2px solid #ffd1e4;
+  }
+
+  /* cake + features */
+  .controls-row { display:flex; gap:10px; justify-content:center; align-items:center; margin-top:10px; flex-wrap:wrap; }
+  .sound-btn{border:0;padding:8px 14px;border-radius:999px;background:linear-gradient(135deg,#ffd27e,#ffb3c6);font-weight:700;cursor:pointer;box-shadow:0 8px 18px rgba(255,143,177,.18)}
+  .cake-cta{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:12px}
+  #cakeButton{border:0;border-radius:999px;padding:10px 18px;font-weight:700;background:linear-gradient(135deg,#ff8fb1,#ffb3c6);color:#fff;cursor:pointer}
+  #resetCut{background:#ffd1e4;border:0;padding:8px 12px;border-radius:999px;color:#8b4b79;cursor:pointer;display:none}
+  .cake-section{margin-top:18px;text-align:center;padding:16px;border-radius:18px;background:#fff7fb;border:1px solid #ffd1e4;position:relative;overflow:visible;max-height:0;opacity:0;transform:translateY(8px);transition:all .45s ease}
+  .cake-section.visible{max-height:1100px;opacity:1;transform:translateY(0);padding-bottom:18px}
+  .cake-wrapper{margin-top:8px;display:flex;justify-content:center}
+  .cake{position:relative;width:240px;height:220px;touch-action:none;user-select:none}
+  .cake-template{position:absolute;inset:0;pointer-events:none}
+  .layer{position:absolute;left:50%;transform:translateX(-50%);border-radius:16px 16px 12px 12px;box-shadow:0 2px 6px rgba(215,109,156,.35)}
+  .layer.bottom{bottom:34px;width:170px;height:56px;background:#ffd1e4}
+  .layer.middle{bottom:74px;width:134px;height:44px;background:#ffe6ef}
+  .layer.top{bottom:110px;width:100px;height:36px;background:#ffeef7}
+  .icing-drip{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100%;height:18px;background:#ffb6d9;border-radius:16px 16px 10px 10px}
+  .sprinkle-dot{position:absolute;width:5px;height:5px;border-radius:999px;background:#ff7fa8}
+  .candles{position:absolute;bottom:152px;left:50%;transform:translateX(-50%);display:flex;gap:12px}
+  .candle{width:12px;height:30px;border-radius:10px;background:repeating-linear-gradient(135deg,#ffd1e4,#ffd1e4 4px,#f99ac4 4px,#f99ac4 8px);position:relative}
+  .flame{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:12px;height:16px;border-radius:999px;background:radial-gradient(circle at 30% 30%,#fffde7 0,#ffe082 40%,#ffb300 80%);animation:flicker .8s infinite alternate;box-shadow:0 0 10px rgba(255,179,0,.7)}
+  @keyframes flicker{0%{transform:translateX(-50%) scale(1);opacity:1}100%{transform:translateX(-50%) scale(.92);opacity:.8}}
+  .cake-name{position:absolute;bottom:54px;left:50%;transform:translateX(-50%);width:140px;text-align:center;font-family:"Pacifico",cursive;font-size:1rem;color:#f06292;text-shadow:0 1px 3px rgba(255,255,255,.8)}
+  .cake-base{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:160px;height:22px;background:#f2c4e0;border-radius:999px;box-shadow:0 6px 14px rgba(232,123,175,.4)}
+  .halves{position:absolute;inset:0;pointer-events:auto}
+  .half{position:absolute;inset:0;transition:transform .9s cubic-bezier(.2,.9,.2,1), filter .45s ease;display:flex;justify-content:center;align-items:center;overflow:visible}
+  .half-separated{filter:drop-shadow(0 10px 18px rgba(0,0,0,.08))}
+  .cut-svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+  .cut-line{stroke:#ffffff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 6;opacity:.95;filter:drop-shadow(0 2px 6px rgba(0,0,0,.15))}
+  .cut-instructions{font-size:.86rem;color:#a57daf;margin-top:10px}
+  .confetti-piece{position:absolute;width:8px;height:12px;opacity:0;pointer-events:none;border-radius:2px}
+  .wish-list{margin-top:12px;display:flex;flex-direction:column;gap:8px;align-items:center}
+  .wish-card{background:#fff8fd;border-radius:10px;padding:8px 12px;border:1px solid #ffdfe9;color:#6d4d74;max-width:420px;width:100%;box-shadow:0 8px 20px rgba(248,165,194,.06)}
+  @media(max-width:480px){ .cake{width:190px;height:162px} .envelope{width:50px;height:36px} }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="heart" style="position:absolute;left:6%;bottom:-40px;opacity:.35">💗</div>
+  <div class="heart" style="position:absolute;left:20%;bottom:-60px;opacity:.35">💖</div>
+
+  <header>
+    <h1>Happy Birthday, Athena! 🎀</h1>
+    <h2>You are the magical highlight of today ✨</h2>
+    <p class="pill">💌 Little love letters for Athena</p>
+    <div class="small-note">A small effort by me to make your day special.</div>
+    <div class="controls-row" style="margin-top:8px">
+      <button id="soundToggle" class="sound-btn">🔊 Play Birthday Song</button>
+    </div>
+  </header>
+
+  <section class="letters" aria-labelledby="lettersTitle">
+    <h3 id="lettersTitle">Mini Letters Just For You 💗</h3>
+    <p class="helper">Tap <strong>Read</strong> on any letter — an envelope opens, then the letter appears (read-only).</p>
+    <div class="letter-grid" id="letterGrid"></div>
+  </section>
+
+  <div class="cake-cta">
+    <button id="cakeButton">🎂 Tap for your special cake</button>
+    <button id="resetCut">Reset</button>
+    <!-- NEW: Make a Wish button -->
+    <button id="wishButton" class="read-btn" style="background:linear-gradient(135deg,#ffd27e,#ffb3c6);color:#5a2b4a;border:0">🌟 Make a Wish</button>
+  </div>
+
+  <section id="cakeSection" class="cake-section" aria-hidden="true">
+    <div class="sprinkles">✨🎉✨</div>
+    <h3>Your Birthday Cake Is Ready 🎂</h3>
+    <p>Drag across the cake to draw a dotted cut line — release to split the cake.</p>
+
+    <div class="cake-wrapper">
+      <div id="cake" class="cake" role="img" aria-label="Birthday cake">
+        <div id="cakeTemplate" class="cake-template" aria-hidden="true">
+          <div class="candles" aria-hidden="true">
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+          </div>
+          <div class="layer top"><div class="icing-drip"><div class="sprinkle-dot" style="left:14px;top:6px"></div><div class="sprinkle-dot" style="left:54px;top:10px"></div><div class="sprinkle-dot" style="left:92px;top:12px"></div></div></div>
+          <div class="layer middle"></div>
+          <div class="layer bottom"></div>
+          <div class="cake-name">Athena 🎀</div>
+          <div class="cake-base"></div>
+        </div>
+
+        <div class="halves" id="halves"></div>
+
+        <svg id="cutSvg" class="cut-svg" viewBox="0 0 220 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path id="cutPreview" class="cut-line" d="" fill="none"></path>
+        </svg>
+      </div>
+    </div>
+
+    <div class="cut-instructions" id="cutInstr">Tip: drag across the cake (touch or mouse) to draw a cut. Release to split it!</div>
+
+    <!-- Wish list area (shows wishes made) -->
+    <div class="wish-list" id="wishList" aria-live="polite" aria-atomic="true"></div>
+
+  </section>
+</div>
+
+<!-- envelope animation element -->
+<div id="envelope" class="envelope" aria-hidden="true">
+  <div class="env-body" id="envBody">
+    <div class="env-flap" id="envFlap"></div>
+  </div>
+</div>
+
+<!-- modal for letters (read-only) -->
+<div id="modalBackdrop" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(75,59,79,.45);z-index:1200;padding:20px">
+  <div id="modalContent" style="width:100%;max-width:520px;background:#fff;border-radius:12px;padding:16px;box-shadow:0 18px 45px rgba(75,59,79,.18);transform:translateY(6px);">
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:6px">
+      <button id="modalClose" class="read-btn">Close</button>
+    </div>
+    <h3 id="modalTitle" style="font-family:Pacifico,cursive;color:#f06292;margin-bottom:6px"></h3>
+    <div id="modalBody" style="color:#6d4d74;line-height:1.45;min-height:64px"></div>
+  </div>
+</div>
+
+<!-- NEW: Make-a-wish modal -->
+<div id="wishModal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(75,59,79,.45);z-index:1300;padding:20px">
+  <div style="width:100%;max-width:420px;background:#fff;border-radius:12px;padding:14px;box-shadow:0 18px 45px rgba(75,59,79,.12);">
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:6px">
+      <button id="wishClose" class="read-btn">Cancel</button>
+    </div>
+    <h3 style="font-family:Pacifico,cursive;color:#f06292;margin-bottom:8px">Make a Wish 🌟</h3>
+    <label for="wishInput" style="display:block;color:#6d4d74;margin-bottom:6px">Type your wish Athena (sweet, short):</label>
+    <textarea id="wishInput" rows="3" style="width:100%;padding:8px;border-radius:8px;border:1px solid #f4d7e6;resize:vertical;font-size:0.95rem"></textarea>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
+      <button id="wishSubmit" class="read-btn">Send Wish</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------------------- Letters data & render ---------------------- */
+const letters = [
+  { title: "Letter 1", full: "Dear Athena,\n\nYour smile is honestly my favourite notification. One look at you and suddenly even the most boring day feels special. Keep shining — your smile brightens more hearts than you realise.\n\n— Someone who loves that smile" },
+  { title: "Letter 2", full: "Dear Athena,\n\nYou’re not just pretty, you’re kind. The way you care about people, the way you notice little things… that’s what makes you unforgettable. Your kindness is your superpower.\n\n— Proud of you, always" },
+  { title: "Letter 3", full: "Dear Athena,\n\nI love your randomness, your overthinking, your sudden excitement. Your chaos feels like home to me, and I wouldn’t change a single bit of it. It makes every moment with you an adventure.\n\n— Your favourite fan" },
+  { title: "Letter 4", full: "Dear Athena,\n\nOut of all the millions of people in this world, there’s only one you. And I’m so, so grateful that our timelines decided to cross. You make life more meaningful.\n\n— So lucky to know you" },
+  { title: "Letter 5", full: "Dear Athena,\n\nToday isn’t just another date. It’s the day the world quietly got a little softer, a little brighter, because Athena was born. Celebrate yourself — you deserve every cheer.\n\n— Happy you-exists day" },
+  { title: "Letter 6", full: "Dear Athena,\n\nNo matter where life takes you, remember this: you deserve soft days, gentle people, and every good thing this universe can offer. I hope your path ahead is full of warmth and light.\n\n— Wishing you all of that" }
+];
+
+const grid = document.getElementById('letterGrid');
+function renderLetters() {
+  grid.innerHTML = '';
+  letters.forEach((lt, i) => {
+    const card = document.createElement('article');
+    card.className = 'letter-card';
+    card.dataset.index = i;
+    card.innerHTML = `
+      <h4>${lt.title}</h4>
+      <div>
+        <button class="read-btn" data-index="${i}" aria-haspopup="dialog">Read</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+renderLetters();
+
+/* ---------------------- Modal + envelope animation ---------------------- */
+const envelope = document.getElementById('envelope');
+const envFlap = document.getElementById('envFlap');
+const modalBackdrop = document.getElementById('modalBackdrop');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+const modalClose = document.getElementById('modalClose');
+
+function placeEnvelopeAt(rect) {
+  envelope.style.display = 'block';
+  envelope.style.left = (rect.left + rect.width/2 - envelope.offsetWidth/2) + 'px';
+  envelope.style.top = (rect.top + rect.height/2 - envelope.offsetHeight/2) + 'px';
+  envelope.style.opacity = 1;
+  envelope.style.transform = 'scale(1) rotate(0deg)';
+  envFlap.style.transform = 'translateY(0) rotate(0deg)';
+}
+
+function animateEnvelopeFromCard(card, callback) {
+  const rect = card.getBoundingClientRect();
+  placeEnvelopeAt(rect);
+  envelope.style.display = 'block';
+  envelope.animate([
+    { transform: 'translateY(0) scale(0.9)' },
+    { transform: 'translateY(-8px) scale(1.02)' },
+    { transform: 'translateY(0) scale(1)' }
+  ], { duration: 380, easing: 'ease-out' });
+
+  setTimeout(()=> {
+    envFlap.animate([
+      { transform: 'translateY(0) rotate(0deg)' },
+      { transform: 'translateY(-10px) rotate(-180deg)' }
+    ], { duration: 420, easing: 'cubic-bezier(.2,.9,.2,1)' });
+  }, 380);
+
+  setTimeout(()=> {
+    const modalRect = {
+      left: window.innerWidth/2 - 260,
+      top: window.innerHeight/2 - 120,
+      width: 520,
+      height: 240
+    };
+    envelope.animate([
+      { transform: 'translateY(0) scale(1)', left: envelope.style.left, top: envelope.style.top },
+      { transform: 'translateY(0) scale(0.9) translateX(' + (modalRect.left - rect.left) + 'px) translateY(' + (modalRect.top - rect.top) + 'px)' }
+    ], { duration: 520, easing: 'cubic-bezier(.2,.9,.2,1)' });
+  }, 760);
+
+  setTimeout(()=> {
+    envelope.style.display = 'none';
+    callback && callback();
+  }, 1350);
+}
+
+function openLetterModal(idx, fromCard) {
+  const lt = letters[idx];
+  modalTitle.textContent = lt.title;
+  modalBody.innerHTML = lt.full.replace(/\n/g,'<br>');
+  if (fromCard) {
+    animateEnvelopeFromCard(fromCard, ()=> {
+      modalBackdrop.style.display = 'flex';
+    });
+  } else {
+    modalBackdrop.style.display = 'flex';
+  }
+}
+
+function closeModal() {
+  modalBackdrop.style.display = 'none';
+}
+
+grid.addEventListener('click', (e)=>{
+  const btn = e.target.closest('.read-btn');
+  if (!btn) return;
+  const idx = Number(btn.dataset.index);
+  const card = document.querySelector(`.letter-card[data-index="${idx}"]`);
+  openLetterModal(idx, card);
+});
+modalClose.addEventListener('click', closeModal);
+modalBackdrop.addEventListener('click', (e)=>{ if (e.target === modalBackdrop) closeModal(); });
+window.addEventListener('keydown', (e)=>{ if (e.key === 'Escape' && modalBackdrop.style.display === 'flex') closeModal(); });
+
+/* ---------------------- Smooth birthday soundtrack (Web Audio) ---------------------- */
+const soundToggle = document.getElementById('soundToggle');
+let audioCtx = null;
+let isPlaying = false;
+
+function createReverb(ctx, seconds = 1.2, decay = 2.0) {
+  const rate = ctx.sampleRate;
+  const length = Math.floor(rate * seconds);
+  const impulse = ctx.createBuffer(2, length, rate);
+  for (let ch = 0; ch < 2; ch++) {
+    const channel = impulse.getChannelData(ch);
+    for (let i = 0; i < length; i++) {
+      channel[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
+    }
+  }
+  const convolver = ctx.createConvolver();
+  convolver.buffer = impulse;
+  return convolver;
+}
+
+function startSmoothSong(){
+  if (!window.AudioContext && !window.webkitAudioContext) return alert("Audio not supported");
+  if (isPlaying) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const masterGain = audioCtx.createGain();
+  masterGain.gain.value = 0.9;
+  masterGain.connect(audioCtx.destination);
+
+  const reverb = createReverb(audioCtx, 1.4, 2.2);
+  reverb.connect(masterGain);
+
+  // pad
+  const pad = audioCtx.createOscillator();
+  const padGain = audioCtx.createGain();
+  pad.type = 'sine';
+  pad.frequency.value = 110; // low warm pad
+  padGain.gain.value = 0.0001;
+  pad.connect(padGain); padGain.connect(reverb);
+  pad.start();
+
+  // gentle swell
+  padGain.gain.linearRampToValueAtTime(0.14, audioCtx.currentTime + 0.6);
+
+  // plucked melody using short triangle oscillators
+  const notes = [261.63, 261.63, 293.66, 261.63, 349.23, 329.63, // "happy b-day" motif
+                 261.63, 261.63, 293.66, 261.63, 392.00, 349.23,
+                 261.63, 261.63, 523.25, 440.00, 349.23, 329.63, 293.66];
+  const start = audioCtx.currentTime + 0.2;
+  notes.forEach((freq, i) => {
+    const t = start + i * 0.45;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.value = freq;
+    g.gain.value = 0.0001;
+    osc.connect(g);
+    g.connect(reverb);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.26, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+    osc.start(t);
+    osc.stop(t + 0.48);
+  });
+
+  // finish pad fade-out after melody
+  setTimeout(()=> {
+    padGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.2);
+    // close audio context after small delay to free resources
+    setTimeout(()=> { try{ audioCtx.close(); }catch(e){} audioCtx = null; isPlaying = false; soundToggle.textContent = '🔊 Play Birthday Song'; }, 1600);
+  }, notes.length * 450 + 600);
+
+  isPlaying = true;
+  soundToggle.textContent = '🔊 Playing — Stop';
+}
+
+function stopSmoothSong(){
+  if (!audioCtx) { isPlaying = false; soundToggle.textContent = '🔊 Play Birthday Song'; return; }
+  try { audioCtx.close(); } catch(e){}
+  audioCtx = null;
+  isPlaying = false;
+  soundToggle.textContent = '🔊 Play Birthday Song';
+}
+
+soundToggle.addEventListener('click', () => {
+  if (isPlaying) stopSmoothSong(); else startSmoothSong();
+});
+
+/* ---------------------- Cake cut + pop sound + confetti (unchanged) ---------------------- */
+const cakeButton = document.getElementById("cakeButton");
+const cakeSection = document.getElementById("cakeSection");
+const cake = document.getElementById("cake");
+const cakeTemplate = document.getElementById("cakeTemplate");
+const halvesContainer = document.getElementById("halves");
+const cutPreview = document.getElementById("cutPreview");
+const resetBtn = document.getElementById("resetCut");
+const cutInstr = document.getElementById("cutInstr");
+
+let cakeShown = false;
+cakeButton.addEventListener("click", ()=>{
+  cakeSection.classList.add("visible");
+  cakeSection.setAttribute('aria-hidden','false');
+  if (!cakeShown) { cakeButton.textContent = '✨ Tap again for more wishes'; cakeShown = true; }
+  else cakeButton.textContent = '🎂 Your cake is waiting below';
+  cakeSection.scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+function getLocalPoint(evt){
+  const rect = cake.getBoundingClientRect();
+  const p = evt.touches ? evt.touches[0] : evt;
+  return { x: Math.max(0, Math.min(rect.width, p.clientX - rect.left)), y: Math.max(0, Math.min(rect.height, p.clientY - rect.top)) };
+}
+function svgPointFromLocal(pt){
+  const rect = cake.getBoundingClientRect();
+  const vx = 220 * (pt.x / rect.width); const vy = 200 * (pt.y / rect.height);
+  return { x: vx, y: vy };
+}
+let drawing=false, start=null, end=null;
+function updatePreview(currentLocal){ if (!start) return; const s=svgPointFromLocal(start); const c=svgPointFromLocal(currentLocal); cutPreview.setAttribute('d', `M ${s.x} ${s.y} L ${c.x} ${c.y}`); cutPreview.style.opacity=1; }
+
+cake.addEventListener('pointerdown', (e)=>{ e.preventDefault(); const pt=getLocalPoint(e); drawing=true; start=pt; end=pt; updatePreview(end); cutInstr.textContent="Drag to shape the cut — release to split!"; }, {passive:false});
+function pointerMoveHandler(e){ if(!drawing) return; e.preventDefault(); end=getLocalPoint(e); updatePreview(end); }
+function pointerUpHandler(e){ if(!drawing) return; drawing=false; const rect=cake.getBoundingClientRect(); const s=start, ept=end; const dx=ept.x-s.x, dy=ept.y-s.y; const dist=Math.hypot(dx,dy); if (dist < Math.max(rect.width,rect.height)*0.08){ cutPreview.setAttribute('d',''); cutInstr.textContent="Try a longer drag across the cake to cut it."; start=null; end=null; return; } performCut(s,ept); resetBtn.style.display='inline-block'; cutInstr.textContent="Cake cut! Tap Reset to put it back together."; start=null; end=null; }
+window.addEventListener('pointermove', pointerMoveHandler, {passive:false});
+window.addEventListener('pointerup', pointerUpHandler);
+cake.addEventListener('touchmove', (e)=>{ e.preventDefault(); }, {passive:false});
+resetBtn.addEventListener('click', resetCut);
+
+function resetCut(){
+  halvesContainer.innerHTML='';
+  cutPreview.setAttribute('d','');
+  cutPreview.style.opacity=0;
+  resetBtn.style.display='none';
+  cutInstr.textContent="Tip: drag across the cake (touch or mouse) to draw a cut. Release to split it!";
+  const single = cakeTemplate.cloneNode(true);
+  single.style.pointerEvents='none'; single.style.position='absolute'; single.style.inset='0'; single.style.transform='translateZ(0)'; halvesContainer.appendChild(single);
+}
+resetCut();
+
+function playPop() {
+  if (!window.AudioContext && !window.webkitAudioContext) return;
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const now = ctx.currentTime;
+  const bufferSize = 0.12 * ctx.sampleRate;
+  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i=0;i<bufferSize;i++) data[i] = (Math.random()*2-1) * Math.exp(-6 * i / bufferSize);
+  const b = ctx.createBufferSource(); b.buffer = buffer;
+  const filter = ctx.createBiquadFilter(); filter.type='highpass'; filter.frequency.value=800;
+  const gain = ctx.createGain(); gain.gain.value = 0.4;
+  b.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+  b.start(now); b.stop(now + 0.12);
+  setTimeout(()=> { try{ ctx.close(); }catch(e){} }, 400);
+}
+
+function performCut(startLocal, endLocal){
+  halvesContainer.innerHTML='';
+  const leftClone = cakeTemplate.cloneNode(true), rightClone = cakeTemplate.cloneNode(true);
+  const leftHalf = document.createElement('div'); leftHalf.className='half'; leftHalf.appendChild(leftClone);
+  const rightHalf = document.createElement('div'); rightHalf.className='half'; rightHalf.appendChild(rightClone);
+  halvesContainer.appendChild(leftHalf); halvesContainer.appendChild(rightHalf);
+
+  const rect = cake.getBoundingClientRect();
+  const s = {x:startLocal.x,y:startLocal.y}, e = {x:endLocal.x,y:endLocal.y};
+  const A = e.y - s.y, B = s.x - e.x, C = -A*s.x - B*s.y;
+  const w = rect.width, h = rect.height;
+  const corners = [{x:0,y:0},{x:w,y:0},{x:w,y:h},{x:0,y:h}];
+
+  function intersectSeg(p1,p2,q1,q2){
+    const s1x=p2.x-p1.x,s1y=p2.y-p1.y,s2x=q2.x-q1.x,s2y=q2.y-q1.y;
+    const denom = (-s2x*s1y + s1x*s2y); if (Math.abs(denom)<1e-6) return null;
+    const s_ = (-s1y*(p1.x-q1.x)+s1x*(p1.y-q1.y))/denom;
+    const t_ = (s2x*(p1.y-q1.y)-s2y*(p1.x-q1.x))/denom;
+    if (s_>=0&&s_<=1&&t_>=0&&t_<=1) return {x:p1.x + (t_*s1x), y: p1.y + (t_*s1y)};
+    return null;
+  }
+
+  const farP1 = { x: s.x - 2000 * (e.x - s.x), y: s.y - 2000 * (e.y - s.y) };
+  const farP2 = { x: s.x + 2000 * (e.x - s.x), y: s.y + 2000 * (e.y - s.y) };
+
+  const polygonA = [], polygonB = [];
+  const side = (pt)=> A*pt.x + B*pt.y + C;
+  const side0 = side(corners[0]), sideSign = side0 >= 0 ? 1 : -1;
+  for (let i=0;i<corners.length;i++){
+    const cur = corners[i], next = corners[(i+1)%corners.length];
+    const curSide = side(cur);
+    if ((curSide >= 0) === (sideSign > 0)) polygonA.push(cur);
+    const ip = intersectSeg(farP1, farP2, cur, next);
+    if (ip) polygonA.push(ip);
+  }
+  for (let i=0;i<corners.length;i++){
+    const cur = corners[i], next = corners[(i+1)%corners.length];
+    const curSide = side(cur);
+    if ((curSide >= 0) !== (sideSign > 0)) polygonB.push(cur);
+    const ip = intersectSeg(farP1, farP2, cur, next);
+    if (ip) polygonB.push(ip);
+  }
+  if (polygonA.length < 3 || polygonB.length < 3){
+    polygonA.splice(0); polygonB.splice(0);
+    polygonA.push({x:0,y:0},{x:w/2,y:0},{x:w/2,y:h},{x:0,y:h});
+    polygonB.push({x:w/2,y:0},{x:w,y:0},{x:w,y:h},{x:w/2,y:h});
+  }
+
+  function pct(pt){ return {x:(pt.x/w)*100, y:(pt.y/h)*100}; }
+  const polyAPct = polygonA.map(p=>`${pct(p).x}% ${pct(p).y}%`).join(', ');
+  const polyBPct = polygonB.map(p=>`${pct(p).x}% ${pct(p).y}%`).join(', ');
+
+  leftHalf.style.clipPath = `polygon(${polyAPct})`;
+  rightHalf.style.clipPath = `polygon(${polyBPct})`;
+  leftHalf.style.transform='translateX(0) rotate(0deg)'; rightHalf.style.transform='translateX(0) rotate(0deg)';
+
+  const sSvg = svgPointFromLocal(startLocal), eSvg = svgPointFromLocal(endLocal);
+  cutPreview.setAttribute('d', `M ${sSvg.x} ${sSvg.y} L ${eSvg.x} ${eSvg.y}`); cutPreview.style.opacity=1;
+
+  playPop();
+  const centerX = (startLocal.x + endLocal.x)/2, centerY = (startLocal.y + endLocal.y)/2;
+  launchConfetti(centerX, centerY);
+
+  requestAnimationFrame(()=>{
+    function centroid(poly){ let x=0,y=0,area=0; for (let i=0;i<poly.length;i++){ const j=(i+1)%poly.length; const cross = poly[i].x*poly[j].y - poly[j].x*poly[i].y; area += cross; x += (poly[i].x + poly[j].x)*cross; y += (poly[i].y + poly[j].y)*cross; } area = area/2 || 1; return {x: x/(6*area), y: y/(6*area)}; }
+    const cA = centroid(polygonA), cB = centroid(polygonB);
+    const center = {x:w/2,y:h/2};
+    const dirA = {x:cA.x - center.x, y: cA.y - center.y}, dirB = {x:cB.x - center.x, y:cB.y - center.y};
+    function norm(v){ const d=Math.hypot(v.x,v.y)||1; return {x:v.x/d,y:v.y/d}; }
+    const nA = norm(dirA), nB = norm(dirB);
+    const maxTranslate = Math.max(w,h) * 0.36;
+    const leftTx = -nA.x * maxTranslate, leftTy = -nA.y * maxTranslate * 0.36;
+    const rightTx = -nB.x * maxTranslate, rightTy = -nB.y * maxTranslate * 0.36;
+    leftHalf.style.transform = `translate(${leftTx}px, ${leftTy}px) rotate(${nA.x * 16}deg)`;
+    rightHalf.style.transform = `translate(${rightTx}px, ${rightTy}px) rotate(${nB.x * 16}deg)`;
+    leftHalf.classList.add('half-separated'); rightHalf.classList.add('half-separated');
+  });
+
+  const flames = halvesContainer.querySelectorAll('.flame');
+  flames.forEach(f => { f.style.boxShadow = '0 0 22px rgba(255,220,80,.98)'; f.style.transform = 'translateX(-50%) scale(1.12)'; setTimeout(()=>{ f.style.boxShadow='0 0 10px rgba(255,179,0,.7)'; f.style.transform='translateX(-50%) scale(1)'; },1100); });
+}
+
+/* confetti */
+function launchConfetti(localX, localY){
+  const rect = cake.getBoundingClientRect();
+  const globalX = rect.left + localX, globalY = rect.top + localY;
+  const colors = ['#ff8fb1','#ffd27e','#ff7fa8','#ffd1e4','#a57daf'];
+  for (let i=0;i<26;i++){
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = globalX + 'px'; el.style.top = globalY + 'px';
+    el.style.background = colors[Math.floor(Math.random()*colors.length)];
+    el.style.width = (6 + Math.random()*8) + 'px';
+    el.style.height = (8 + Math.random()*10) + 'px';
+    el.style.opacity = 1;
+    el.style.transform = `translate(0,0) rotate(${Math.random()*360}deg)`;
+    el.style.zIndex = 1500;
+    document.body.appendChild(el);
+    const tx = (Math.random()-0.5) * 360;
+    const ty = -40 - Math.random()*380;
+    const rot = (Math.random()-0.5)*720;
+    el.animate([
+      { transform: `translate(0px,0px) rotate(0deg)`, opacity:1 },
+      { transform: `translate(${tx}px, ${ty}px) rotate(${rot}deg)`, opacity: 0.05 }
+    ], { duration: 1200 + Math.random()*900, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    setTimeout(()=> el.remove(), 2400);
+  }
+}
+
+/* prevent touch default scrolling on cake for drawing */
+cake.addEventListener('touchmove', (e)=> e.preventDefault(), {passive:false});
+
+/* init */
+(function init(){
+  const single = cakeTemplate.cloneNode(true);
+  single.style.pointerEvents='none'; single.style.position='absolute'; single.style.inset='0'; single.style.transform='translateZ(0)';
+  halvesContainer.appendChild(single);
+  envelope.style.display = 'none';
+})();
+
+/* ---------------------- Make-a-wish feature (NEW) ---------------------- */
+const wishButton = document.getElementById('wishButton');
+const wishModal = document.getElementById('wishModal');
+const wishClose = document.getElementById('wishClose');
+const wishSubmit = document.getElementById('wishSubmit');
+const wishInput = document.getElementById('wishInput');
+const wishList = document.getElementById('wishList');
+
+wishButton.addEventListener('click', ()=>{
+  wishInput.value = '';
+  wishModal.style.display = 'flex';
+  wishInput.focus();
+});
+wishClose.addEventListener('click', ()=>{ wishModal.style.display = 'none'; });
+wishModal.addEventListener('click', (e)=>{ if (e.target === wishModal) wishModal.style.display='none'; });
+
+function playChime(){
+  if (!window.AudioContext && !window.webkitAudioContext) return;
+  try{
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator(); const g = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = 880;
+    g.gain.value = 0.0001; o.connect(g); g.connect(ctx.destination);
+    o.start(); g.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9);
+    o.stop(ctx.currentTime + 1.0);
+    setTimeout(()=>{ try{ ctx.close(); }catch(e){} }, 1200);
+  }catch(e){ /* ignore audio errors */ }
+}
+
+function addWish(text){
+  const w = document.createElement('div');
+  w.className = 'wish-card';
+  w.innerHTML = `<strong>Wish</strong> — <span style=\"opacity:.9;margin-left:6px\">${text.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</span>`;
+  wishList.prepend(w);
+  // small sparkle + confetti near cake
+  launchConfetti(120 + Math.random()*60, 40 + Math.random()*60);
+}
+
+wishSubmit.addEventListener('click', ()=>{
+  const val = (wishInput.value || '').trim();
+  if (!val) { wishInput.focus(); return; }
+  addWish(val);
+  playChime();
+  wishModal.style.display = 'none';
+  // friendly toast (accessible)
+  const t = document.createElement('div'); t.style.position='fixed'; t.style.left='50%'; t.style.top='12%'; t.style.transform='translateX(-50%)'; t.style.background='#fff'; t.style.padding='8px 12px'; t.style.borderRadius='999px'; t.style.boxShadow='0 8px 30px rgba(115,60,100,.12)'; t.style.zIndex=1400; t.textContent='Wish sent ✨'; document.body.appendChild(t);
+  setTimeout(()=> t.animate([{opacity:1, transform:'translateX(-50%) translateY(0)'},{opacity:0, transform:'translateX(-50%) translateY(-10px)'}],{duration:800,easing:'ease-out'}),20);
+  setTimeout(()=> t.remove(), 900);
+});
+
+// allow enter (cmd/ctrl+enter) to submit inside textarea
+wishInput.addEventListener('keydown', (e)=>{ if ((e.key === 'Enter' && (e.ctrlKey||e.metaKey))){ wishSubmit.click(); } });
+
+</script>
+</body>
+</html>
